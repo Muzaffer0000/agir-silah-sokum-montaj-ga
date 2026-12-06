@@ -20,15 +20,35 @@ scene.fog = new THREE.Fog(0x0e1117, 40, 90);
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
 const controls = new OrbitControls(camera, cv);
-controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.495;
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 4; controls.maxDistance = 70;
 const gunes = new THREE.DirectionalLight(0xffffff, 2.2);
 gunes.position.set(8, 16, 10); gunes.castShadow = true; gunes.shadow.mapSize.set(2048, 2048);
-Object.assign(gunes.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 60 });
+Object.assign(gunes.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 80 });
+gunes.shadow.bias = -0.0004;
 scene.add(gunes, new THREE.HemisphereLight(0x8ea4c8, 0x1a1d24, 0.5));
-const zemin = new THREE.Mesh(new THREE.CircleGeometry(60, 64).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x151a22, roughness: 0.95, metalness: 0 }));
-zemin.position.y = -4.6; zemin.receiveShadow = true;
-const izgara = new THREE.GridHelper(60, 60, 0x2a3242, 0x1d2330); izgara.position.y = -4.59;
-scene.add(zemin, izgara);
+// ---------- ortam: atölye masası ----------
+const ortam = new THREE.Group(); scene.add(ortam);
+const doku = (w, h, ciz, tekrar) => { const c = document.createElement("canvas"); c.width = w; c.height = h; ciz(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (tekrar) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...tekrar); } return t; };
+const ahsapDoku = doku(512, 256, (x, w, h) => { x.fillStyle = "#8c5b34"; x.fillRect(0, 0, w, h); for (let i = 0; i < 280; i++) { const y = Math.random() * h; x.strokeStyle = `rgba(${Math.random() < 0.5 ? "55,30,12" : "200,150,100"},${Math.random() * 0.16})`; x.lineWidth = 0.5 + Math.random() * 2; x.beginPath(); x.moveTo(0, y); x.bezierCurveTo(150, y + (Math.random() - 0.5) * 14, 350, y + (Math.random() - 0.5) * 14, w, y + (Math.random() - 0.5) * 6); x.stroke(); } });
+const matDoku = doku(512, 512, (x, w, h) => { x.fillStyle = "#1c2529"; x.fillRect(0, 0, w, h); x.strokeStyle = "#2c3b40"; x.lineWidth = 2; for (let i = 0; i <= 8; i++) { x.beginPath(); x.moveTo(i * w / 8, 0); x.lineTo(i * w / 8, h); x.moveTo(0, i * h / 8); x.lineTo(w, i * h / 8); x.stroke(); } x.strokeStyle = "#3a4d53"; x.lineWidth = 4; x.strokeRect(2, 2, w - 4, h - 4); }, [14, 9]);
+const panoDoku = doku(256, 256, (x, w, h) => { x.fillStyle = "#1a1f27"; x.fillRect(0, 0, w, h); x.fillStyle = "#0e1217"; for (let i = 8; i < w; i += 16) for (let j = 8; j < h; j += 16) { x.beginPath(); x.arc(i, j, 2.2, 0, 7); x.fill(); } }, [10, 5]);
+const kutuMesh = (w, h, d, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m; };
+// ust: masa üstü yüksekliği, zon: tepsinin en uzak z'si
+function masaKur(ust, zon) {
+  ortam.clear();
+  const z0 = -8, z1 = Math.max(zon + 3, 14), derin = z1 - z0, zc = (z0 + z1) / 2, en = 36;
+  const celik = new THREE.MeshStandardMaterial({ color: 0x2b3038, metalness: 0.7, roughness: 0.45 });
+  ortam.add(kutuMesh(en, 0.8, derin, new THREE.MeshStandardMaterial({ map: ahsapDoku, roughness: 0.55 }), 0, ust - 0.4, zc));
+  const mat = new THREE.Mesh(new THREE.PlaneGeometry(en - 5, derin - 3).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: matDoku, roughness: 0.9 }));
+  mat.position.set(0, ust + 0.01, zc); mat.receiveShadow = true; ortam.add(mat);
+  for (const sx of [-1, 1]) for (const sz of [z0 + 1, z1 - 1]) ortam.add(kutuMesh(1, 9, 1, celik, sx * (en / 2 - 1.2), ust - 5.2, sz));
+  ortam.add(kutuMesh(en - 3, 0.5, 0.5, celik, 0, ust - 3, z0 + 1), kutuMesh(en - 3, 0.5, 0.5, celik, 0, ust - 3, z1 - 1));
+  const zemin = new THREE.Mesh(new THREE.PlaneGeometry(160, 160).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x12161d, roughness: 0.92 }));
+  zemin.position.y = ust - 9.7; zemin.receiveShadow = true; ortam.add(zemin);
+  const duvar = new THREE.Mesh(new THREE.PlaneGeometry(120, 36), new THREE.MeshStandardMaterial({ map: panoDoku, roughness: 0.9 }));
+  duvar.position.set(0, ust + 8, z0 - 6); ortam.add(duvar);
+}
+let masaY = 0, kh, olc, kadraj = { zon: 10, yarim: 8 };
 
 function boyut() {
   const r = $("#sahne").getBoundingClientRect();
@@ -57,23 +77,46 @@ function kur(i) {
   bagli = W.parcalar.map(() => []); W.parcalar.forEach((P, j) => P.engel.forEach(e => bagli[e].push(j)));
   L = W.parcalar.map(() => 0);
   $("#etiketler").replaceChildren(...(etiketler = W.parcalar.map(P => Object.assign(document.createElement("div"), { className: "etiket", textContent: P.ad }))));
-  kameraSifirla(); gaCalistir(); denemeSifirla();
+  kok.updateMatrixWorld(true);
+  kh = new THREE.Box3().setFromObject(kok); masaY = kh.min.y - 0.06; // silah en alt noktasıyla masaya oturur
+  olc = grplar.map(g => { const b = new THREE.Box3().setFromObject(g), c = b.getCenter(new THREE.Vector3()); return { s: b.getSize(new THREE.Vector3()), dx: c.x - g.position.x, dz: c.z - g.position.z, dy: g.position.y - b.min.y }; });
+  gaCalistir(); kameraSifirla(); denemeSifirla();
   document.querySelectorAll(".kart").forEach((k, n) => k.classList.toggle("on", n === i));
 }
 function kameraSifirla() {
-  const [x, y, z] = W.hedef; controls.target.set(x, y, z);
-  camera.position.set(x + W.uzak * 0.35, y + W.uzak * 0.38, z + W.uzak * 0.85); controls.update();
+  // masa üstündeki silah + parça tepsisi kadraja sığacak mesafe
+  const zm = (kadraj.zon - 3) / 2, dik = 1.0 * Math.max(kadraj.yarim / (Math.tan(camera.fov * Math.PI / 360) * camera.aspect), (kadraj.zon + 4) / 1.6, 12);
+  controls.target.set(0, masaY + 1.5, zm);
+  camera.position.set(dik * 0.28, masaY + 1.5 + dik * 0.55, zm + dik * 0.82); controls.update();
 }
 
 // ---------- genetik algoritma ----------
 let gaYonetilen = 0;
+// çıkarılan parçalar masanın ön tarafında, söküm sırasına göre sıralanır; hedef = parça grubunun dinlenme konumu
+function yerlestir() {
+  const GEN = 28, BOS = 0.8, satirlar = []; let satir = null, cx = -GEN / 2, yarimGen = 5;
+  for (const p of sira) {
+    const b = W.parcalar[p].buyut ?? 1, w = olc[p].s.x * b, d = olc[p].s.z * b;
+    if (!satir || (cx + w > GEN / 2 && cx > -GEN / 2)) { satir = { oge: [], d: 0, sol: cx = -GEN / 2, sag: 0 }; satirlar.push(satir); }
+    satir.oge.push({ p, x: cx + w / 2, b }); satir.d = Math.max(satir.d, d); cx += w + BOS; satir.sag = cx - BOS;
+  }
+  let z = Math.max(kh.max.z, 0) + 3, zon = z;
+  for (const s of satirlar) {
+    const zc = z + s.d / 2, kay = (s.sol + s.sag) / 2; // satır ortalanır
+    yarimGen = Math.max(yarimGen, (s.sag - s.sol) / 2);
+    for (const o of s.oge) W.parcalar[o.p].hedef = [o.x - kay - olc[o.p].dx * o.b, masaY + olc[o.p].dy * o.b + 0.03, zc - olc[o.p].dz * o.b];
+    z += s.d + BOS; zon = z;
+  }
+  kadraj = { zon, yarim: yarimGen + 1.5 }; masaKur(masaY, zon);
+}
+
 function gaCalistir() {
   const s = ga(W.parcalar, param());
   sira = s.sira; plan = planla(sira, W.parcalar, ceza()); t = 0;
   const fark = Math.round((1 - plan.TOPLAM / s.rastgele) * 100);
   $("#istat").innerHTML = `En iyi toplam: <b>${plan.TOPLAM} sn</b> (söküm ${plan.SOKUM} + montaj ${plan.TOPLAM - plan.SOKUM})<br>Rastgele aramanın en iyisi: <b>${s.rastgele} sn</b> · ${fark > 0 ? `<b>%${fark}</b> daha hızlı` : "aynı"}`;
   sonuclar[SILAHLAR.indexOf(W)] = plan.TOPLAM;
-  grafikCiz(s.hist); adimListesi(); kartGuncelle();
+  yerlestir(); grafikCiz(s.hist); adimListesi(); kartGuncelle();
 }
 function grafikCiz(h) {
   const c = $("#chart"), d = devicePixelRatio; c.width = c.clientWidth * d; c.height = c.clientHeight * d;
@@ -175,6 +218,7 @@ function vurgu(p, renk, siddet) { for (const m of meshler[p]) { if (!m.material.
 const saat = new THREE.Clock(); let sonHud = "";
 function dongu() {
   requestAnimationFrame(dongu);
+  if (!W) { renderer.render(scene, camera); return; } // henüz model yüklenmedi
   const dt = Math.min(saat.getDelta(), 0.05), now = performance.now(), N = W.parcalar.length;
   let ap = -1, olay = null;
   if (mod === "izle") {
@@ -188,7 +232,8 @@ function dongu() {
   for (let p = 0; p < N; p++) {
     const P = W.parcalar[p], e = ease(L[p]), g = grplar[p];
     if (P.buyut) g.scale.setScalar(1 + (P.buyut - 1) * e); // çok küçük parçalar patlayınca büyür
-    g.position.set(P.pos[0] + P.ex[0] * e, P.pos[1] + P.ex[1] * e + Math.sin(Math.PI * L[p]) * 0.9, P.pos[2] + P.ex[2] * e);
+    const h = P.hedef ?? [P.pos[0] + P.ex[0], P.pos[1] + P.ex[1], P.pos[2] + P.ex[2]];
+    g.position.set(P.pos[0] + (h[0] - P.pos[0]) * e, P.pos[1] + (h[1] - P.pos[1]) * e + Math.sin(Math.PI * L[p]) * 2.2, P.pos[2] + (h[2] - P.pos[2]) * e);
     if (mod === "izle") p === ap ? vurgu(p, ALET_RENK[P.alet], 0.5 + 0.3 * Math.sin(now / 160)) : vurgu(p, 0, 0);
     else if (D.ipucu === p && now < D.ipucuBitis) vurgu(p, "#ffe066", 0.5 + 0.4 * Math.sin(now / 120));
     else if (hover === p && !D.bitti) vurgu(p, izinli(p) ? "#4ade80" : "#f87171", 0.45);
@@ -219,14 +264,19 @@ function dongu() {
   gantt(t); controls.update(); renderer.render(scene, camera);
 }
 
-boyut(); kur(0); dongu();
+// Yalnızca gerçek modeller listelenir; her model yüklenir yüklenmez kartı çıkar. Model yoksa örnek silahlara dönülür.
+boyut(); dongu();
+const ORNEK = [...SILAHLAR]; SILAHLAR.length = 0;
 $("#modelDurum").textContent = "Gerçek modeller yükleniyor… (büyük dosyalar birkaç saniye sürebilir)";
-const ek = await modelleriYukle();
-$("#modelDurum").textContent = ek.yok ? "Gerçek model bulunamadı: web/models/index.json yok." : "";
-$("#krediler").innerHTML = ek.silahlar.filter(s => s.kaynak).map(s => s.kaynak).join("<br>"); SILAHLAR.push(...ek.silahlar); if (ek.hatalar.length) toast("Model yüklenemedi → " + ek.hatalar.join("; "));
-// başlangıçta diğer silahların en iyi sürelerini de hesapla
-SILAHLAR.forEach((s, i) => { if (!sonuclar[i]) { const r = ga(s.parcalar, param()); sonuclar[i] = planla(r.sira, s.parcalar, ceza()).TOPLAM; } });
-kartGuncelle();
+const krediler = [];
+const ek = await modelleriYukle("models/", s => {
+  SILAHLAR.push(s); if (s.kaynak) krediler.push(s.kaynak); $("#krediler").innerHTML = krediler.join("<br>");
+  if (SILAHLAR.length === 1) kur(0);
+  else { const i = SILAHLAR.length - 1, r = ga(s.parcalar, param()); sonuclar[i] = planla(r.sira, s.parcalar, ceza()).TOPLAM; kartGuncelle(); }
+});
+$("#modelDurum").textContent = "";
+if (!SILAHLAR.length) { SILAHLAR.push(...ORNEK); kur(0); $("#modelDurum").textContent = "Gerçek model bulunamadı (web/models/). Örnek silahlar gösteriliyor."; }
+if (ek.hatalar.length) toast("Model yüklenemedi → " + ek.hatalar.join("; "));
 
 // test/hata ayıklama için (konsoldan sim.tikla(i))
 window.sim = { tikla, get sira() { return sira; }, get D() { return D; } };

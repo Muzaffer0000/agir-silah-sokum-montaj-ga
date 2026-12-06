@@ -1,0 +1,117 @@
+{
+ "id": "aug",
+ "ad": "Steyr AUG A3 M1",
+ "alt": "Bullpup tüfek, Aimpoint nişangahlı, dokulu · 8 parça",
+ "glb": "aug/scene_parcali.gltf",
+ "uzak": 16,
+ "kaynak": "\"Aug A3 M1with Aimpoint micro T2\" — Al / lightningocelot (Sketchfab), CC BY 4.0 (mesh parçalara ayrıldı)",
+ "parcalar": [
+  {
+   "id": "aimpoint",
+   "dugum": "Aimpoint-T-1",
+   "ad": "Aimpoint Micro T2 kırmızı nokta",
+   "sure": 8,
+   "alet": "tornavida",
+   "ex": [
+    0.6,
+    3.6,
+    0.8
+   ]
+  },
+  {
+   "id": "sarjor",
+   "dugum": "parca_sarjor_*",
+   "ad": "Şarjör",
+   "sure": 4,
+   "alet": "el",
+   "ex": [
+    1.0,
+    -3.6,
+    1.2
+   ]
+  },
+  {
+   "id": "sarjkolu",
+   "dugum": "parca_sarjkolu_*",
+   "ad": "Şarj kolu",
+   "sure": 3,
+   "alet": "el",
+   "buyut": 2,
+   "ex": [
+    -1.6,
+    1.0,
+    3.2
+   ]
+  },
+  {
+   "id": "ontutamak",
+   "dugum": "parca_ontutamak_*",
+   "ad": "Ön tutamak",
+   "sure": 7,
+   "alet": "tornavida",
+   "ex": [
+    -1.2,
+    -3.2,
+    1.2
+   ]
+  },
+  {
+   "id": "alevgizleyici",
+   "dugum": "parca_alevgizleyici_*",
+   "ad": "Alev gizleyici",
+   "sure": 6,
+   "alet": "anahtar",
+   "buyut": 1.5,
+   "ex": [
+    -3.2,
+    0.6,
+    1.6
+   ]
+  },
+  {
+   "id": "kundak",
+   "dugum": "parca_kundak_*",
+   "ad": "Ön kundak (namlu kılıfı)",
+   "sure": 10,
+   "alet": "zımba",
+   "engel": [
+    "sarjkolu",
+    "ontutamak"
+   ],
+   "ex": [
+    -2.0,
+    1.4,
+    3.6
+   ]
+  },
+  {
+   "id": "namlu",
+   "dugum": "parca_namlu_*",
+   "ad": "Namlu ve gaz tertibatı",
+   "sure": 15,
+   "alet": "anahtar",
+   "engel": [
+    "kundak",
+    "alevgizleyici",
+    "ontutamak"
+   ],
+   "ex": [
+    -3.6,
+    2.4,
+    1.4
+   ]
+  },
+  {
+   "id": "dipcik",
+   "dugum": "parca_dipcik_*",
+   "ad": "Dipçik pedi",
+   "sure": 6,
+   "alet": "tornavida",
+   "ex": [
+    3.0,
+    -1.0,
+    1.6
+   ]
+  }
+ ]
+}

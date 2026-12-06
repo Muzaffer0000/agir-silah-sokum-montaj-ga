@@ -1,0 +1,121 @@
+{
+ "id": "awp",
+ "ad": "AWP",
+ "alt": "Bolt-action keskin nişancı tüfeği, dokulu · 8 parça",
+ "glb": "awp/scene.gltf",
+ "uzak": 16,
+ "kaynak": "\"AWP\" — forestie (Sketchfab), CC BY 4.0",
+ "parcalar": [
+  {
+   "id": "durbun",
+   "dugum": "Object_11",
+   "ad": "Dürbün",
+   "sure": 12,
+   "alet": "anahtar",
+   "ex": [
+    -0.6,
+    3.4,
+    0.6
+   ]
+  },
+  {
+   "id": "sarjor",
+   "dugum": "Object_12",
+   "ad": "Şarjör",
+   "sure": 4,
+   "alet": "el",
+   "ex": [
+    -0.3,
+    -3.6,
+    0.8
+   ]
+  },
+  {
+   "id": "surgu_kolu",
+   "dugum": "Object_10",
+   "ad": "Sürgü kolu",
+   "sure": 6,
+   "alet": "zımba",
+   "engel": [
+    "sarjor"
+   ],
+   "ex": [
+    -1.2,
+    0.8,
+    3.0
+   ]
+  },
+  {
+   "id": "bipod",
+   "dugum": "Object_5",
+   "ad": "Bipod (katlı ayaklık)",
+   "sure": 8,
+   "alet": "tornavida",
+   "ex": [
+    1.4,
+    -3.0,
+    2.6
+   ]
+  },
+  {
+   "id": "namlu",
+   "dugum": [
+    "Object_4",
+    "Object_2"
+   ],
+   "ad": "Namlu",
+   "sure": 15,
+   "alet": "anahtar",
+   "engel": [
+    "durbun",
+    "surgu_kolu",
+    "bipod"
+   ],
+   "ex": [
+    2.8,
+    2.4,
+    1.2
+   ]
+  },
+  {
+   "id": "yanak",
+   "dugum": "Object_7",
+   "ad": "Yanak desteği",
+   "sure": 4,
+   "alet": "el",
+   "ex": [
+    -1.8,
+    3.2,
+    0.4
+   ]
+  },
+  {
+   "id": "ayar",
+   "dugum": "Object_6",
+   "ad": "Dipçik ayar plakaları",
+   "sure": 5,
+   "alet": "tornavida",
+   "engel": [
+    "dipcik_pedi"
+   ],
+   "buyut": 3,
+   "ex": [
+    -2.2,
+    -1.8,
+    2.2
+   ]
+  },
+  {
+   "id": "dipcik_pedi",
+   "dugum": "Object_3",
+   "ad": "Dipçik pedi",
+   "sure": 6,
+   "alet": "tornavida",
+   "ex": [
+    -3.4,
+    -0.4,
+    1.2
+   ]
+  }
+ ]
+}

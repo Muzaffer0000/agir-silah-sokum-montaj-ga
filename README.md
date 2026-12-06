@@ -78,9 +78,17 @@ Listede olmayan düğümler sabit gövde olarak kalır. Model otomatik ~10 birim
 
 ### Modeller ve atıflar
 
-Repoda yalnızca yeniden dağıtımına izin verilen modeller var (`web/models/`). Bunlar CC BY 4.0 lisanslıdır:
+Simülatörde kullanılan 3D modeller Sketchfab'tan alınmıştır ve CC BY 4.0 lisanslıdır (yazar anılmalıdır):
 
-- "PP-19 Bizon" — [leoxx300](https://sketchfab.com/leoxx300) ([kaynak](https://sketchfab.com/3d-models/pp-19-bizon-3bf7d112c26a4f56880df4017e714c84)), CC BY 4.0
-- "PP-19-01 Vityaz" — [suspensy](https://sketchfab.com/suspensy) ([kaynak](https://sketchfab.com/3d-models/pp-19-01-vityaz-287f3860179e4c5ca8e7d9590b3a631b)), CC BY 4.0
+- "PP-19 Bizon" — [leoxx300](https://sketchfab.com/leoxx300) ([kaynak](https://sketchfab.com/3d-models/pp-19-bizon-3bf7d112c26a4f56880df4017e714c84)), CC-BY-4.0
+- "PP-19-01 Vityaz" — [suspensy](https://sketchfab.com/suspensy) ([kaynak](https://sketchfab.com/3d-models/pp-19-01-vityaz-287f3860179e4c5ca8e7d9590b3a631b)), CC-BY-4.0
+- "M4A4 Counter Strike 2" — [blazitt](https://sketchfab.com/blazitt) ([kaynak](https://sketchfab.com/3d-models/m4a4-counter-strike-2-222fd3948aab45eb9d0cbced9c80308a)), CC-BY-4.0
+- "AWP" — [forestie](https://sketchfab.com/forestie) ([kaynak](https://sketchfab.com/3d-models/awp-b7101f0325aa4b0dad8512d0ec67bfa1)), CC-BY-4.0
+- "Aug A3 M1with Aimpoint micro T2" — [Al](https://sketchfab.com/lightningocelot) ([kaynak](https://sketchfab.com/3d-models/aug-a3-m1with-aimpoint-micro-t2-73e9323ba9ed40bfb308babd29c68280)), CC-BY-4.0
+- "G17 Gen 5 Handgun + Olight - NSW Police Force" — [8sianDude](https://sketchfab.com/haoliu95) ([kaynak](https://sketchfab.com/3d-models/g17-gen-5-handgun-olight-nsw-police-force-0200c248eba14385ad2bee8d4dc4e586)), CC-BY-4.0
+- "-X-ReV0lvEr_Lambda" — [-X-ScornGames](https://sketchfab.com/XX-XX) ([kaynak](https://sketchfab.com/3d-models/x-rev0lver-lambda-5759e660cbda4603aa81d8140c1703f4)), CC-BY-4.0
+- "ssg 08| Fever Dream" — [Rifeor](https://sketchfab.com/Rifeor) ([kaynak](https://sketchfab.com/3d-models/ssg-08-fever-dream-3f3daf78b04149aa867abfba231fadf8)), CC-BY-4.0
 
-Parça adları, süreleri ve bağımlılıkları örnek değerlerdir. AK-47 modelleri lisansları nedeniyle repoya konmadı; kendi indirdiğin modeli yukarıdaki yöntemle `web/models/` içine ekleyebilirsin. Eksik model tanımları sessizce atlanır.
+M4A4, AUG, G17, Revolver ve SSG 08 modelleri tek/birleşik mesh olarak geldiği için parçalara ayrılmıştır (`web/models/*/parcali.gltf` ve `scene_parcali.gltf`); bu, orijinal modelde yapılmış bir değişikliktir. Orijinal `scene.gltf` dosyaları aynen durmaktadır.
+
+Parça adları, süreleri, aletleri ve bağımlılıkları örnek değerlerdir; çoğu adlar boyut ve konumdan tahmin edilmiştir. Bu modellerin boyutu büyüktür (toplam yaklaşık 260 MB), bu yüzden depoya eklenip eklenmeyeceği ayrıca karara bağlanmalıdır. Lisansı belirsiz AK-47 modelleri depoya konmamıştır; kendi indirdiğin modeli yukarıdaki yöntemle `web/models/` içine ekleyebilirsin. Eksik model tanımları sessizce atlanır.

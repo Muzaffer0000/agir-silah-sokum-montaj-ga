@@ -1,0 +1,11 @@
+Model Information:
+* title:	-X-ReV0lvEr_Lambda
+* source:	https://sketchfab.com/3d-models/x-rev0lver-lambda-5759e660cbda4603aa81d8140c1703f4
+* author:	-X-ScornGames (https://sketchfab.com/XX-XX)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "-X-ReV0lvEr_Lambda" (https://sketchfab.com/3d-models/x-rev0lver-lambda-5759e660cbda4603aa81d8140c1703f4) by -X-ScornGames (https://sketchfab.com/XX-XX) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

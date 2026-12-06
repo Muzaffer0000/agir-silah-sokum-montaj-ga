@@ -1,0 +1,158 @@
+{
+ "id": "g17",
+ "ad": "Glock 17 Gen 5 + Olight",
+ "alt": "Sketchfab · dokulu tabanca, iç parçalarıyla · 10 parça",
+ "glb": "g17/parcali.gltf",
+ "uzak": 15,
+ "kaynak": "\"G17 Gen 5 Handgun + Olight - NSW Police Force\" — 8sianDude (Sketchfab), CC BY 4.0; parçalara ayrılmıştır",
+ "parcalar": [
+  {
+   "id": "sarjor",
+   "dugum": "mag_full",
+   "ad": "Şarjör (dolu)",
+   "sure": 4,
+   "alet": "el",
+   "ex": [
+    -0.5,
+    -3.0,
+    0
+   ]
+  },
+  {
+   "id": "yedek",
+   "dugum": [
+    "mag_full.001",
+    "mag_empty"
+   ],
+   "ad": "Yedek şarjörler (dolu + boş)",
+   "sure": 3,
+   "alet": "el",
+   "ex": [
+    -0.8,
+    -1.8,
+    2.2
+   ]
+  },
+  {
+   "id": "surgu",
+   "dugum": "g17_surgu",
+   "ad": "Sürgü (slide)",
+   "sure": 8,
+   "alet": "el",
+   "engel": [
+    "sarjor"
+   ],
+   "ex": [
+    1.0,
+    2.4,
+    0
+   ]
+  },
+  {
+   "id": "yay",
+   "dugum": "g17_yay",
+   "ad": "Geri tepme yayı",
+   "sure": 6,
+   "alet": "el",
+   "engel": [
+    "surgu"
+   ],
+   "buyut": 1.5,
+   "ex": [
+    1.4,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "namlu",
+   "dugum": "g17_namlu",
+   "ad": "Namlu",
+   "sure": 5,
+   "alet": "el",
+   "engel": [
+    "yay"
+   ],
+   "ex": [
+    1.5,
+    1.4,
+    0
+   ]
+  },
+  {
+   "id": "tetik_pimi",
+   "dugum": "g17_tetik_pimi",
+   "ad": "Tetik pimi",
+   "sure": 5,
+   "alet": "zımba",
+   "engel": [
+    "surgu"
+   ],
+   "buyut": 3,
+   "ex": [
+    -0.2,
+    1.0,
+    2.8
+   ]
+  },
+  {
+   "id": "tetik",
+   "dugum": "g17_tetik",
+   "ad": "Tetik",
+   "sure": 6,
+   "alet": "el",
+   "engel": [
+    "tetik_pimi"
+   ],
+   "ex": [
+    0.6,
+    -2.2,
+    1.6
+   ]
+  },
+  {
+   "id": "sarjor_kilidi",
+   "dugum": "g17_sarjor_kilidi",
+   "ad": "Şarjör kilidi",
+   "sure": 4,
+   "alet": "tornavida",
+   "engel": [
+    "sarjor"
+   ],
+   "buyut": 2,
+   "ex": [
+    -1.6,
+    -1.0,
+    2.6
+   ]
+  },
+  {
+   "id": "fener_cam",
+   "dugum": "g17_fener_cam",
+   "ad": "Fener camı (lens)",
+   "sure": 4,
+   "alet": "anahtar",
+   "buyut": 1.5,
+   "ex": [
+    1.0,
+    -0.8,
+    2.6
+   ]
+  },
+  {
+   "id": "fener",
+   "dugum": "g17_fener",
+   "ad": "Taktik el feneri",
+   "sure": 7,
+   "alet": "el",
+   "engel": [
+    "fener_cam"
+   ],
+   "ex": [
+    1.2,
+    -2.4,
+    -0.6
+   ]
+  }
+ ]
+}

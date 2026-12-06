@@ -1,0 +1,77 @@
+{
+ "id": "m4a4",
+ "ad": "M4A4",
+ "alt": "Counter-Strike 2 tüfeği, dokulu · 5 parça",
+ "glb": "m4a4/scene_parcali.gltf",
+ "uzak": 16,
+ "kaynak": "\"M4A4 Counter Strike 2\" — blazitt (Sketchfab), CC BY 4.0 (mesh parçalara ayrıldı)",
+ "parcalar": [
+  {
+   "id": "sarjor",
+   "dugum": "parca_sarjor_*",
+   "ad": "Şarjör (mermilerle)",
+   "sure": 4,
+   "alet": "el",
+   "ex": [
+    0.6,
+    -3.8,
+    1.4
+   ]
+  },
+  {
+   "id": "nisangah",
+   "dugum": "parca_nisangah_*",
+   "ad": "Arka nişangah",
+   "sure": 5,
+   "alet": "zımba",
+   "buyut": 2,
+   "ex": [
+    -1.2,
+    3.0,
+    0.8
+   ]
+  },
+  {
+   "id": "ray",
+   "dugum": "parca_ray_*",
+   "ad": "Üst ray",
+   "sure": 8,
+   "alet": "tornavida",
+   "engel": [
+    "nisangah"
+   ],
+   "ex": [
+    0.4,
+    2.0,
+    2.2
+   ]
+  },
+  {
+   "id": "elkoruma",
+   "dugum": "parca_elkoruma_*",
+   "ad": "El koruma",
+   "sure": 11,
+   "alet": "anahtar",
+   "ex": [
+    1.0,
+    -2.6,
+    2.2
+   ]
+  },
+  {
+   "id": "namlu",
+   "dugum": "parca_namlu_*",
+   "ad": "Namlu ve gaz tüpü",
+   "sure": 15,
+   "alet": "anahtar",
+   "engel": [
+    "elkoruma"
+   ],
+   "ex": [
+    2.4,
+    2.4,
+    1.0
+   ]
+  }
+ ]
+}

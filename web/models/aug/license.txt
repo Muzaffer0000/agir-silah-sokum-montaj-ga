@@ -1,0 +1,11 @@
+Model Information:
+* title:	Aug A3 M1with Aimpoint micro T2
+* source:	https://sketchfab.com/3d-models/aug-a3-m1with-aimpoint-micro-t2-73e9323ba9ed40bfb308babd29c68280
+* author:	Al (https://sketchfab.com/lightningocelot)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Aug A3 M1with Aimpoint micro T2" (https://sketchfab.com/3d-models/aug-a3-m1with-aimpoint-micro-t2-73e9323ba9ed40bfb308babd29c68280) by Al (https://sketchfab.com/lightningocelot) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

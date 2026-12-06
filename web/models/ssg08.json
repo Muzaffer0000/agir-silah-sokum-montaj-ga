@@ -1,0 +1,146 @@
+{
+ "id": "ssg08",
+ "ad": "SSG 08 (Fever Dream)",
+ "alt": "Sketchfab · dokulu bolt-action keskin nişancı tüfeği · 10 parça",
+ "glb": "ssg08/parcali.gltf",
+ "uzak": 17,
+ "kaynak": "\"ssg 08| Fever Dream\" — Rifeor (Sketchfab), CC BY 4.0; parçalara ayrılmıştır",
+ "parcalar": [
+  {
+   "id": "sarjor",
+   "dugum": "ssg_sarjor",
+   "ad": "Şarjör (alt kapak ve mandallar)",
+   "sure": 4,
+   "alet": "el",
+   "ex": [
+    1.0,
+    -2.6,
+    0
+   ]
+  },
+  {
+   "id": "durbun",
+   "dugum": "ssg_durbun",
+   "ad": "Dürbün",
+   "sure": 8,
+   "alet": "anahtar",
+   "ex": [
+    0.4,
+    2.8,
+    0
+   ]
+  },
+  {
+   "id": "montaj",
+   "dugum": "ssg_durbun_montaj",
+   "ad": "Dürbün halkaları ve ayağı",
+   "sure": 9,
+   "alet": "tornavida",
+   "engel": [
+    "durbun"
+   ],
+   "ex": [
+    0.2,
+    1.3,
+    0
+   ]
+  },
+  {
+   "id": "namlu_agzi",
+   "dugum": "ssg_namlu_agzi",
+   "ad": "Namlu ağzı freni",
+   "sure": 5,
+   "alet": "anahtar",
+   "ex": [
+    1.0,
+    1.4,
+    0
+   ]
+  },
+  {
+   "id": "namlu",
+   "dugum": "ssg_namlu",
+   "ad": "Namlu",
+   "sure": 12,
+   "alet": "anahtar",
+   "engel": [
+    "namlu_agzi"
+   ],
+   "ex": [
+    0.8,
+    2.3,
+    0
+   ]
+  },
+  {
+   "id": "bipod",
+   "dugum": "ssg_bipod",
+   "ad": "Katlanır ön ayak (bipod)",
+   "sure": 6,
+   "alet": "tornavida",
+   "ex": [
+    1.4,
+    -2.4,
+    1.6
+   ]
+  },
+  {
+   "id": "surgu",
+   "dugum": "ssg_surgu",
+   "ad": "Sürgü ve kolu",
+   "sure": 6,
+   "alet": "el",
+   "engel": [
+    "sarjor"
+   ],
+   "ex": [
+    -3.0,
+    1.3,
+    2.2
+   ]
+  },
+  {
+   "id": "tetik",
+   "dugum": "ssg_tetik",
+   "ad": "Tetik",
+   "sure": 7,
+   "alet": "zımba",
+   "engel": [
+    "surgu"
+   ],
+   "buyut": 2,
+   "ex": [
+    0.4,
+    -2.6,
+    1.6
+   ]
+  },
+  {
+   "id": "kabza",
+   "dugum": "ssg_kabza",
+   "ad": "Tabanca kabzası",
+   "sure": 8,
+   "alet": "tornavida",
+   "engel": [
+    "tetik"
+   ],
+   "ex": [
+    -1.8,
+    -2.2,
+    -1.7
+   ]
+  },
+  {
+   "id": "yanak",
+   "dugum": "ssg_yanak",
+   "ad": "Yanak desteği",
+   "sure": 7,
+   "alet": "tornavida",
+   "ex": [
+    -1.6,
+    2.2,
+    -1.8
+   ]
+  }
+ ]
+}

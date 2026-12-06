@@ -23,6 +23,10 @@ function bul(kok, a) {
 
 async function kur(cfg, dizin) {
   const { scene: kok } = await glb(dizin + cfg.glb);
+  kok.updateMatrixWorld(true);
+  const b0 = new THREE.Box3().setFromObject(kok).getSize(new THREE.Vector3());
+  if (b0.z > b0.x * 1.3) kok.rotation.y = Math.PI / 2; // uzun eksen x'e yatırılır (masada yan yatsın)
+  kok.updateMatrixWorld(true);
   const kutu0 = new THREE.Box3().setFromObject(kok), boy = kutu0.getSize(new THREE.Vector3()), mrk = kutu0.getCenter(new THREE.Vector3());
   const olcek = 10 / Math.max(boy.x, boy.y, boy.z); // her model ~10 birime sığar, merkez orijinde
   kok.scale.multiplyScalar(olcek); kok.position.sub(mrk.multiplyScalar(olcek)); kok.updateMatrixWorld(true);
@@ -52,9 +56,9 @@ async function kur(cfg, dizin) {
   };
 }
 
-export async function modelleriYukle(dizin = "models/") {
+export async function modelleriYukle(dizin = "models/", yuklendi = () => {}) {
   let liste; try { liste = await json(dizin + "index.json"); } catch { return { silahlar: [], hatalar: [], yok: true }; } // models/ yoksa sessizce atla
   const silahlar = [], hatalar = [];
-  for (const dosya of liste) { try { silahlar.push(await kur(await json(dizin + dosya), dizin)); } catch (e) { /\(404\)/.test(e.message) ? console.warn("Model tanımı yok, atlandı:", e.message) : hatalar.push(`${dosya}: ${e.message}`); } }
+  for (const dosya of liste) { try { const s = await kur(await json(dizin + dosya), dizin); silahlar.push(s); yuklendi(s); } catch (e) { /\(404\)/.test(e.message) ? console.warn("Model tanımı yok, atlandı:", e.message) : hatalar.push(`${dosya}: ${e.message}`); } }
   return { silahlar, hatalar };
 }

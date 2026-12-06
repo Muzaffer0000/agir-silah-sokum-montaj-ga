@@ -1,0 +1,11 @@
+Model Information:
+* title:	AWP
+* source:	https://sketchfab.com/3d-models/awp-b7101f0325aa4b0dad8512d0ec67bfa1
+* author:	forestie (https://sketchfab.com/forestie)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "AWP" (https://sketchfab.com/3d-models/awp-b7101f0325aa4b0dad8512d0ec67bfa1) by forestie (https://sketchfab.com/forestie) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

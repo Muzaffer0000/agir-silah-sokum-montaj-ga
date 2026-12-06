@@ -1,0 +1,123 @@
+{
+ "id": "revolver",
+ "ad": "Lambda Revolver",
+ "alt": "Sketchfab · dokulu revolver (tek parça mesh, bölgesel ayrım) · 8 parça",
+ "glb": "revolver/parcali.gltf",
+ "uzak": 14,
+ "kaynak": "\"-X-ReV0lvEr_Lambda\" — -X-ScornGames (Sketchfab), CC BY 4.0; parçalara ayrılmıştır",
+ "parcalar": [
+  {
+   "id": "arka_nisangah",
+   "dugum": "rev_arka_nisangah",
+   "ad": "Arka nişangah",
+   "sure": 4,
+   "alet": "tornavida",
+   "buyut": 2,
+   "ex": [
+    -0.9,
+    1.5,
+    0
+   ]
+  },
+  {
+   "id": "namlu_agzi",
+   "dugum": "rev_namlu_agzi",
+   "ad": "Namlu ağzı ve arpacık",
+   "sure": 5,
+   "alet": "anahtar",
+   "ex": [
+    1.8,
+    1.2,
+    0
+   ]
+  },
+  {
+   "id": "namlu",
+   "dugum": "rev_namlu",
+   "ad": "Namlu ve kovan gövdesi",
+   "sure": 10,
+   "alet": "anahtar",
+   "engel": [
+    "namlu_agzi"
+   ],
+   "ex": [
+    0.9,
+    1.7,
+    0
+   ]
+  },
+  {
+   "id": "silindir",
+   "dugum": "rev_silindir",
+   "ad": "Silindir (tambur)",
+   "sure": 7,
+   "alet": "el",
+   "engel": [
+    "namlu"
+   ],
+   "ex": [
+    0.8,
+    2.3,
+    0
+   ]
+  },
+  {
+   "id": "kabza_kaplama",
+   "dugum": "rev_kabza_kaplama",
+   "ad": "Kabza yan paneli",
+   "sure": 6,
+   "alet": "tornavida",
+   "ex": [
+    -1.0,
+    -0.2,
+    3.5
+   ]
+  },
+  {
+   "id": "kabza",
+   "dugum": "rev_kabza",
+   "ad": "Kabza",
+   "sure": 8,
+   "alet": "tornavida",
+   "engel": [
+    "kabza_kaplama"
+   ],
+   "ex": [
+    -2.0,
+    -1.0,
+    -2.0
+   ]
+  },
+  {
+   "id": "horoz",
+   "dugum": "rev_horoz",
+   "ad": "Horoz",
+   "sure": 6,
+   "alet": "zımba",
+   "engel": [
+    "kabza"
+   ],
+   "buyut": 1.5,
+   "ex": [
+    -2.2,
+    1.0,
+    1.8
+   ]
+  },
+  {
+   "id": "tetik_koruma",
+   "dugum": "rev_tetik_koruma",
+   "ad": "Tetik ve tetik koruması",
+   "sure": 9,
+   "alet": "tornavida",
+   "engel": [
+    "kabza"
+   ],
+   "ex": [
+    1.4,
+    -2.3,
+    1.5
+   ]
+  }
+ ]
+}
