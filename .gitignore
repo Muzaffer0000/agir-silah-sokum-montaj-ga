@@ -1,3 +1,10 @@
 __pycache__/
 *.pyc
 ekran*.png
+
+# Yeniden dağıtımına izin verilmeyen / lisansı belirsiz modeller (yerelde çalışır, repoya girmez)
+web/models/-47.glb
+web/models/ak47.glb
+web/models/ak47.json
+web/models/ak47_dokulu/
+web/models/ak47_dokulu.json

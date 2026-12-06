@@ -1,0 +1,64 @@
+{
+ "id": "bizon",
+ "ad": "PP-19 Bizon",
+ "alt": "Sketchfab · dokulu, 7 parça",
+ "glb": "bizon/scene.gltf",
+ "uzak": 15,
+ "kaynak": "\"PP-19 Bizon\" — leoxx300 (Sketchfab), CC BY 4.0",
+ "parcalar": [
+  {
+   "dugum": "Cube037",
+   "ad": "Dipçik",
+   "sure": 6,
+   "alet": "tornavida"
+  },
+  {
+   "dugum": "Cube054",
+   "ad": "Namlu ağzı",
+   "sure": 5,
+   "alet": "anahtar"
+  },
+  {
+   "dugum": "Cube007",
+   "ad": "Ön kundak",
+   "sure": 8,
+   "alet": "el",
+   "engel": [
+    "Cube054"
+   ]
+  },
+  {
+   "dugum": "Cube040",
+   "ad": "Üst kapak",
+   "sure": 6,
+   "alet": "el"
+  },
+  {
+   "dugum": "Cube055",
+   "ad": "Kapak plakası",
+   "sure": 3,
+   "alet": "el",
+   "engel": [
+    "Cube040"
+   ],
+   "buyut": 2
+  },
+  {
+   "dugum": "Cube060",
+   "ad": "Emniyet kolu",
+   "sure": 4,
+   "alet": "zımba",
+   "buyut": 3
+  },
+  {
+   "dugum": "Cube085",
+   "ad": "Tetik",
+   "sure": 4,
+   "alet": "zımba",
+   "engel": [
+    "Cube060"
+   ],
+   "buyut": 3
+  }
+ ]
+}

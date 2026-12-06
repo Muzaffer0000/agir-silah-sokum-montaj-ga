@@ -1,0 +1,74 @@
+{
+ "id": "vityaz",
+ "ad": "PP-19-01 Vityaz",
+ "alt": "Sketchfab · dokulu, 104 mesh, 8 grup",
+ "glb": "vityaz/scene.gltf",
+ "uzak": 16,
+ "kaynak": "\"PP-19-01 Vityaz\" — suspensy (Sketchfab), CC BY 4.0",
+ "parcalar": [
+  {
+   "dugum": "pp19mag*",
+   "ad": "Şarjör",
+   "sure": 5,
+   "alet": "el"
+  },
+  {
+   "dugum": "pp19stock*",
+   "ad": "Dipçik",
+   "sure": 7,
+   "alet": "tornavida"
+  },
+  {
+   "dugum": "pp19dc*",
+   "ad": "Üst kapak",
+   "sure": 5,
+   "alet": "el"
+  },
+  {
+   "dugum": "pp19hg*",
+   "ad": "Ön kundak",
+   "sure": 8,
+   "alet": "anahtar",
+   "engel": [
+    "pp19dc*"
+   ]
+  },
+  {
+   "dugum": "pp19a001*",
+   "ad": "İç mekanizma grubu 1",
+   "sure": 12,
+   "alet": "zımba",
+   "engel": [
+    "pp19dc*"
+   ]
+  },
+  {
+   "dugum": "pp19a002*",
+   "ad": "İç mekanizma grubu 2",
+   "sure": 10,
+   "alet": "zımba",
+   "engel": [
+    "pp19dc*"
+   ]
+  },
+  {
+   "dugum": "pp19a004*",
+   "ad": "Vida ve pimler",
+   "sure": 9,
+   "alet": "tornavida",
+   "engel": [
+    "pp19a001*"
+   ],
+   "buyut": 2
+  },
+  {
+   "dugum": "pp19b001*",
+   "ad": "Tabanca kabzası",
+   "sure": 6,
+   "alet": "tornavida",
+   "engel": [
+    "pp19a004*"
+   ]
+  }
+ ]
+}

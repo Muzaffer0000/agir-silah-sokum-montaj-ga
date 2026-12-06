@@ -3,6 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { SILAHLAR, ALET_RENK } from "./weapons.js";
 import { ga, planla } from "./ga.js";
+import { modelleriYukle } from "./yukleyici.js";
 
 const $ = s => document.querySelector(s);
 const ease = k => k * k * (3 - 2 * k);
@@ -40,6 +41,7 @@ new ResizeObserver(boyut).observe($("#sahne")); addEventListener("resize", boyut
 let W, kok, grplar, tum, meshler, bagli, L; // L: parça ilerlemesi 0 (yerinde) .. 1 (dışarıda)
 let sira, plan, mod = "izle", t = 0, oynat = true, hiz = 6, hover = -1;
 let D; // "sen dene" durumu
+let etiketler = []; const v3 = new THREE.Vector3();
 const sonuclar = []; // silah başına GA sonucu (varsayılan parametre)
 const ceza = () => +$("#pCeza").value;
 const param = () => ({ pop: +$("#pPop").value, nesil: +$("#pNesil").value, mut: +$("#pMut").value, elit: +$("#pElit").value, ceza: ceza(), seed: +$("#pSeed").value });
@@ -54,6 +56,7 @@ function kur(i) {
   });
   bagli = W.parcalar.map(() => []); W.parcalar.forEach((P, j) => P.engel.forEach(e => bagli[e].push(j)));
   L = W.parcalar.map(() => 0);
+  $("#etiketler").replaceChildren(...(etiketler = W.parcalar.map(P => Object.assign(document.createElement("div"), { className: "etiket", textContent: P.ad }))));
   kameraSifirla(); gaCalistir(); denemeSifirla();
   document.querySelectorAll(".kart").forEach((k, n) => k.classList.toggle("on", n === i));
 }
@@ -167,7 +170,7 @@ function gantt(simdi) {
   x.fillStyle = "#fff"; x.fillRect(w * plan.SOKUM / plan.TOPLAM - 1, 0, 2, h);
   if (mod === "izle") x.fillRect(w * simdi / plan.TOPLAM - 1.5, 0, 3, h);
 }
-function vurgu(p, renk, siddet) { for (const m of meshler[p]) { m.material.emissive.set(renk); m.material.emissiveIntensity = siddet; } }
+function vurgu(p, renk, siddet) { for (const m of meshler[p]) { if (!m.material.emissive) continue; m.material.emissive.set(renk); m.material.emissiveIntensity = siddet; } }
 
 const saat = new THREE.Clock(); let sonHud = "";
 function dongu() {
@@ -184,11 +187,19 @@ function dongu() {
   }
   for (let p = 0; p < N; p++) {
     const P = W.parcalar[p], e = ease(L[p]), g = grplar[p];
+    if (P.buyut) g.scale.setScalar(1 + (P.buyut - 1) * e); // çok küçük parçalar patlayınca büyür
     g.position.set(P.pos[0] + P.ex[0] * e, P.pos[1] + P.ex[1] * e + Math.sin(Math.PI * L[p]) * 0.9, P.pos[2] + P.ex[2] * e);
     if (mod === "izle") p === ap ? vurgu(p, ALET_RENK[P.alet], 0.5 + 0.3 * Math.sin(now / 160)) : vurgu(p, 0, 0);
     else if (D.ipucu === p && now < D.ipucuBitis) vurgu(p, "#ffe066", 0.5 + 0.4 * Math.sin(now / 120));
     else if (hover === p && !D.bitti) vurgu(p, izinli(p) ? "#4ade80" : "#f87171", 0.45);
     else vurgu(p, 0, 0);
+  }
+  // 3D etiketler: dışarıdaki parçaların adı yanlarında görünür
+  const rc = cv.getBoundingClientRect();
+  for (let p = 0; p < N; p++) {
+    v3.copy(grplar[p].position).project(camera); const el = etiketler[p];
+    const goster = L[p] > 0.6 && v3.z < 1; el.style.display = goster ? "block" : "none";
+    if (goster) { el.style.transform = `translate(${(v3.x * 0.5 + 0.5) * rc.width}px,${(-v3.y * 0.5 + 0.5) * rc.height}px) translate(-50%,-160%)`; el.classList.toggle("akt", p === ap); }
   }
   // HUD
   let faz, alt, alet = "el";
@@ -209,6 +220,10 @@ function dongu() {
 }
 
 boyut(); kur(0); dongu();
+$("#modelDurum").textContent = "Gerçek modeller yükleniyor… (büyük dosyalar birkaç saniye sürebilir)";
+const ek = await modelleriYukle();
+$("#modelDurum").textContent = ek.yok ? "Gerçek model bulunamadı: web/models/index.json yok." : "";
+$("#krediler").innerHTML = ek.silahlar.filter(s => s.kaynak).map(s => s.kaynak).join("<br>"); SILAHLAR.push(...ek.silahlar); if (ek.hatalar.length) toast("Model yüklenemedi → " + ek.hatalar.join("; "));
 // başlangıçta diğer silahların en iyi sürelerini de hesapla
 SILAHLAR.forEach((s, i) => { if (!sonuclar[i]) { const r = ga(s.parcalar, param()); sonuclar[i] = planla(r.sira, s.parcalar, ceza()).TOPLAM; } });
 kartGuncelle();

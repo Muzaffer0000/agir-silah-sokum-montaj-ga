@@ -47,6 +47,9 @@ main { display:grid; grid-template-rows:1fr auto; min-width:0; }
 #alet { margin-left:auto; display:flex; align-items:center; gap:10px; } #alet i { width:28px; height:28px; border-radius:50%; }
 #toast { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); background:#2b1a1a; border:1px solid #6b3434; padding:8px 16px; border-radius:10px; opacity:0; transition:opacity .25s; pointer-events:none; }
 #toast.ok { background:#16261b; border-color:#2f6b41; } #toast.goster { opacity:1; }
+#etiketler { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.etiket { position:absolute; left:0; top:0; display:none; background:rgba(10,12,18,.85); border:1px solid #3a4660; border-radius:6px; padding:2px 8px; font-size:12px; white-space:nowrap; }
+.etiket.akt { border-color:var(--acc); color:#ffb27a; }
 #tip { position:absolute; pointer-events:none; background:rgba(10,12,18,.92); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:12px; display:none; white-space:nowrap; }
 #sonuc { position:absolute; inset:0; display:none; place-items:center; background:rgba(8,10,14,.6); }
 #sonuc .kutu { padding:24px 30px; text-align:center; min-width:320px; } #sonuc h3 { margin:0 0 4px; font-size:34px; color:var(--acc); }
@@ -62,7 +65,8 @@ main { display:grid; grid-template-rows:1fr auto; min-width:0; }
 <div id="uygulama">
 <aside>
   <h1>Ağır Silah Söküm / Montaj<small>Genetik algoritma ile en kısa sürede söküm ve montaj sırası</small></h1>
-  <h2>Silah</h2><div id="silahlar"></div>
+  <h2>Silah</h2><div id="silahlar"></div><div id="modelDurum" style="color:var(--mut);font-size:12px;margin-top:4px"></div>
+  <div id="krediler" style="color:var(--mut);font-size:11px;margin-top:6px"></div>
   <h2>Mod</h2>
   <div class="seg"><button data-mod="izle" class="on">İzle (algoritma)</button><button data-mod="dene">Sen dene</button></div>
   <h2>Genetik algoritma</h2>
@@ -86,7 +90,7 @@ main { display:grid; grid-template-rows:1fr auto; min-width:0; }
       <div class="kutu"><div id="hudFaz">—</div><div id="hudAlt"></div></div>
       <div class="kutu" id="alet"><i></i><div><div style="color:var(--mut);font-size:12px">KULLANILAN ALET</div><b id="aletAd">el</b></div></div>
     </div>
-    <div id="tip"></div><div id="toast"></div>
+    <div id="etiketler"></div><div id="tip"></div><div id="toast"></div>
     <div id="sonuc"><div class="kutu"><div style="color:var(--mut)">SKORUN</div><h3 id="skor"></h3><div id="skorMetin"></div><div style="margin-top:14px"><button class="btn ana" id="btnTekrar">Tekrar dene</button></div></div></div>
   </div>
   <div id="alt">
