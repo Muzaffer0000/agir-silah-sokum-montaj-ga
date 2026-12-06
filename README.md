@@ -33,20 +33,18 @@ Parça listesi genel bir örnektir, belirli bir silah modelinin teknik verisi de
 
 ## 3D web simülatörü (`web/`)
 
-4 farklı ağır silah (ağır makineli tüfek, su soğutmalı makineli tüfek, havan, roketatar), tarayıcıda three.js ile.
+Gerçek 3D modellerle (Sketchfab, CC BY 4.0) bir atölye masasında söküm ve montaj simülasyonu. Tarayıcıda three.js ile çalışır.
 
 ```bash
 cd web
 python sunucu.py
 ```
 
-Sonra tarayıcıda `http://localhost:8765` aç (three.js CDN'den yüklenir, internet gerekir).
+Sonra tarayıcıda `http://localhost:8765` aç (three.js CDN'den yüklenir, internet gerekir; büyük modeller birkaç saniye sürebilir).
 
-- **İzle:** genetik algoritmanın bulduğu söküm ve montaj sırası 3D animasyonla oynar. Zaman çizelgesine tıklayarak atlayabilirsin.
-- **Sen dene:** parçalara tıklayarak sen sök/tak. Yanlış sıra +5 sn, alet değiştirmek ceza süresi. Sonda algoritmayla karşılaştırmalı skor çıkar.
-- Genetik algoritma parametreleri (popülasyon, nesil, mutasyon, elit, alet cezası, tohum) arayüzden değiştirilebilir.
-
-Parça süreleri, aletler ve bağımlılıklar örnek değerlerdir, gerçek teknik kılavuz değildir (`web/weapons.js`).
+- **İzle:** Genetik algoritmanın bulduğu söküm ve montaj sırası animasyonla oynar. Sökülen parçalar masanın önüne söküm sırasıyla (numaralı) dizilir. Zaman çizelgesine tıklayarak atlayabilirsin.
+- **Sen dene:** Parçalara tıklayarak sen sök/tak. Yanlış sıra +5 sn, alet değiştirmek ceza süresi. Sonda algoritmayla karşılaştırmalı skor çıkar.
+- **Genetik algoritma:** Elitizmli, turnuva seçimli, order crossover'lı (`web/ga.js`). Parametreleri arayüzdeki "Genetik algoritma ayarları" bölümünden değiştirebilirsin.
 
 ### Gerçek `.glb` model ekleme
 

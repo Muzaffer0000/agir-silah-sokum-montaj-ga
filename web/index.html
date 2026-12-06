@@ -11,99 +11,109 @@
 } }
 </script>
 <style>
-:root { --bg:#0e1117; --panel:#151a23; --line:#262d3b; --txt:#e6e9f0; --mut:#8b94a8; --acc:#ff9a4d; --blue:#5aa5f0; --grn:#6fcf7a; }
+:root { --bg:#0e1117; --panel:#141922; --line:#252c3a; --txt:#e6e9f0; --mut:#8b94a8; --acc:#ff9a4d; }
 * { box-sizing:border-box; }
-html,body { margin:0; height:100%; background:var(--bg); color:var(--txt); font:14px/1.4 "Segoe UI",system-ui,sans-serif; overflow:hidden; }
-#uygulama { display:grid; grid-template-columns:340px 1fr; height:100vh; }
-aside { background:var(--panel); border-right:1px solid var(--line); overflow-y:auto; padding:16px; }
-h1 { font-size:18px; margin:0 0 14px; line-height:1.25; }
-h1 small { display:block; color:var(--mut); font-weight:400; font-size:12px; margin-top:2px; }
-h2 { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--mut); margin:18px 0 8px; }
-.kart { display:block; width:100%; text-align:left; background:#1b2230; border:1px solid var(--line); color:var(--txt); border-radius:10px; padding:9px 12px; margin-bottom:6px; cursor:pointer; }
-.kart:hover { border-color:#3a4660; }
-.kart.on { border-color:var(--acc); background:#241d19; }
-.kart b { display:block; font-size:14px; } .kart span { color:var(--mut); font-size:12px; }
-.seg { display:flex; background:#1b2230; border:1px solid var(--line); border-radius:10px; padding:3px; }
-.seg button { flex:1; padding:7px; border:0; border-radius:8px; background:none; color:var(--mut); cursor:pointer; font:inherit; }
+html,body { margin:0; height:100%; background:var(--bg); color:var(--txt); font:13px/1.4 "Segoe UI",system-ui,sans-serif; overflow:hidden; }
+#uygulama { display:grid; grid-template-columns:292px 1fr; height:100vh; }
+aside { background:var(--panel); border-right:1px solid var(--line); overflow-y:auto; padding:14px 14px 10px; }
+aside::-webkit-scrollbar { width:6px; } aside::-webkit-scrollbar-thumb { background:#2b3342; border-radius:3px; }
+h1 { font-size:15px; margin:0 0 12px; font-weight:700; letter-spacing:.01em; }
+h2, summary { font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--mut); margin:14px 0 6px; font-weight:600; }
+summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:6px; margin:0; padding:2px 0; user-select:none; }
+summary::-webkit-details-marker { display:none; } summary::before { content:"▸"; font-size:9px; transition:transform .15s; } details[open] > summary::before { transform:rotate(90deg); }
+details { border-top:1px solid var(--line); margin-top:12px; padding-top:8px; }
+.kart { display:flex; justify-content:space-between; align-items:baseline; gap:8px; width:100%; text-align:left; background:#1a202c; border:1px solid var(--line); color:var(--txt); border-radius:8px; padding:7px 10px; margin-bottom:4px; cursor:pointer; font:inherit; }
+.kart:hover { border-color:#3a4660; } .kart.on { border-color:var(--acc); background:#231c17; }
+.kart b { font-weight:600; font-size:13px; } .kart span { color:var(--mut); font-size:11px; white-space:nowrap; }
+#modelDurum { color:var(--mut); font-size:11px; }
+.seg { display:flex; background:#1a202c; border:1px solid var(--line); border-radius:8px; padding:2px; }
+.seg button { flex:1; padding:6px; border:0; border-radius:6px; background:none; color:var(--mut); cursor:pointer; font:inherit; }
 .seg button.on { background:var(--acc); color:#1a1209; font-weight:600; }
-.par { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.par label { font-size:12px; color:var(--mut); display:block; }
-.par input { width:100%; background:#1b2230; border:1px solid var(--line); color:var(--txt); border-radius:6px; padding:5px 7px; font:inherit; }
-.btn { background:#1b2230; border:1px solid var(--line); color:var(--txt); border-radius:8px; padding:7px 12px; cursor:pointer; font:inherit; }
+#istat { color:var(--mut); font-size:11.5px; margin-top:8px; } #istat b { color:var(--txt); }
+.par { display:grid; grid-template-columns:1fr 1fr; gap:6px 8px; margin-top:8px; }
+.par label { font-size:11px; color:var(--mut); display:block; }
+.par input { width:100%; background:#1a202c; border:1px solid var(--line); color:var(--txt); border-radius:6px; padding:4px 6px; font:inherit; }
+.btn { background:#1a202c; border:1px solid var(--line); color:var(--txt); border-radius:7px; padding:5px 11px; cursor:pointer; font:inherit; }
 .btn:hover { border-color:#3a4660; } .btn.ana { background:var(--acc); border-color:var(--acc); color:#1a1209; font-weight:600; }
-#chart { width:100%; height:110px; background:#10141c; border:1px solid var(--line); border-radius:8px; margin-top:10px; }
-#istat { font-size:12px; color:var(--mut); margin-top:6px; } #istat b { color:var(--txt); }
+#chart { width:100%; height:84px; background:#10141c; border:1px solid var(--line); border-radius:8px; margin-top:8px; }
 ol { margin:0; padding:0; list-style:none; counter-reset:s; }
-ol li { counter-increment:s; display:flex; gap:8px; align-items:center; padding:4px 6px; border-radius:6px; font-size:13px; }
-ol li::before { content:counter(s); width:20px; color:var(--mut); font-size:12px; text-align:right; }
-ol li i { width:9px; height:9px; border-radius:50%; flex:none; } ol li em { margin-left:auto; color:var(--mut); font-style:normal; font-size:12px; }
-ol li.akt { background:#2a2118; } ol li.bitti { opacity:.45; text-decoration:line-through; }
+ol li { counter-increment:s; display:flex; gap:7px; align-items:center; padding:3px 5px; border-radius:6px; font-size:12px; }
+ol li::before { content:counter(s); width:16px; color:var(--mut); font-size:11px; text-align:right; }
+ol li i { width:8px; height:8px; border-radius:50%; flex:none; } ol li em { margin-left:auto; color:var(--mut); font-style:normal; font-size:11px; white-space:nowrap; }
+ol li.akt { background:#2a2118; } ol li.bitti { opacity:.4; text-decoration:line-through; }
+#krediler { color:var(--mut); font-size:10.5px; line-height:1.5; margin-top:6px; }
 main { display:grid; grid-template-rows:1fr auto; min-width:0; }
 #sahne { position:relative; min-height:0; }
 #cv { width:100%; height:100%; display:block; }
-#hud { position:absolute; left:16px; top:14px; right:16px; display:flex; gap:12px; align-items:flex-start; pointer-events:none; }
-.kutu { background:rgba(21,26,35,.88); border:1px solid var(--line); border-radius:12px; padding:10px 14px; backdrop-filter:blur(6px); }
-#hudFaz { font-size:20px; font-weight:700; } #hudAlt { color:var(--mut); font-size:13px; margin-top:2px; }
-#alet { margin-left:auto; display:flex; align-items:center; gap:10px; } #alet i { width:28px; height:28px; border-radius:50%; }
-#toast { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); background:#2b1a1a; border:1px solid #6b3434; padding:8px 16px; border-radius:10px; opacity:0; transition:opacity .25s; pointer-events:none; }
-#toast.ok { background:#16261b; border-color:#2f6b41; } #toast.goster { opacity:1; }
+#hud { position:absolute; left:14px; top:12px; right:14px; display:flex; gap:10px; align-items:flex-start; pointer-events:none; }
+.kutu { background:rgba(20,25,34,.86); border:1px solid var(--line); border-radius:10px; padding:7px 12px; backdrop-filter:blur(6px); }
+#hudFaz { font-size:15px; font-weight:700; letter-spacing:.02em; } #hudAlt { color:var(--mut); font-size:12px; }
+#alet { margin-left:auto; display:flex; align-items:center; gap:9px; } #alet i { width:20px; height:20px; border-radius:50%; } #alet small { color:var(--mut); font-size:10px; display:block; letter-spacing:.06em; } #alet b { font-size:13px; }
 #etiketler { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
-.etiket { position:absolute; left:0; top:0; display:none; background:rgba(10,12,18,.85); border:1px solid #3a4660; border-radius:6px; padding:2px 8px; font-size:12px; white-space:nowrap; }
-.etiket.akt { border-color:var(--acc); color:#ffb27a; }
-#tip { position:absolute; pointer-events:none; background:rgba(10,12,18,.92); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:12px; display:none; white-space:nowrap; }
+.etiket { position:absolute; left:0; top:0; display:none; align-items:center; gap:5px; background:rgba(10,12,18,.85); border:1px solid #3a4660; border-radius:11px; padding:1px 6px; font-size:11px; white-space:nowrap; pointer-events:none; }
+.etiket i { font-style:normal; color:var(--mut); font-weight:600; min-width:10px; text-align:center; }
+.etiket span { display:none; }
+.etiket.akt, .etiket.ust { z-index:2; border-color:var(--acc); background:rgba(40,28,18,.95); } .etiket.akt span, .etiket.ust span { display:inline; } .etiket.akt i, .etiket.ust i { color:#ffb27a; }
+#toast { position:absolute; left:50%; bottom:18px; transform:translateX(-50%); background:#2b1a1a; border:1px solid #6b3434; padding:7px 14px; border-radius:9px; opacity:0; transition:opacity .25s; pointer-events:none; max-width:80%; text-align:center; }
+#toast.ok { background:#16261b; border-color:#2f6b41; } #toast.goster { opacity:1; }
+#tip { position:absolute; pointer-events:none; background:rgba(10,12,18,.94); border:1px solid var(--line); border-radius:8px; padding:5px 9px; font-size:12px; display:none; white-space:nowrap; z-index:5; }
 #sonuc { position:absolute; inset:0; display:none; place-items:center; background:rgba(8,10,14,.6); }
-#sonuc .kutu { padding:24px 30px; text-align:center; min-width:320px; } #sonuc h3 { margin:0 0 4px; font-size:34px; color:var(--acc); }
-#alt { background:var(--panel); border-top:1px solid var(--line); padding:10px 16px 12px; }
-#kontrol { display:flex; gap:10px; align-items:center; margin-bottom:8px; flex-wrap:wrap; }
-#kontrol select, #kontrol input[type=range] { background:#1b2230; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:5px; font:inherit; }
-#zaman { flex:1; min-width:180px; accent-color:var(--acc); }
-#gantt { width:100%; height:44px; display:block; cursor:pointer; }
+#sonuc .kutu { padding:22px 30px; text-align:center; min-width:300px; } #sonuc h3 { margin:0 0 4px; font-size:34px; color:var(--acc); }
+#alt { background:var(--panel); border-top:1px solid var(--line); padding:8px 14px; }
+#kontrol { display:flex; gap:8px; align-items:center; margin-bottom:6px; }
+#kontrol select { background:#1a202c; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:4px; font:inherit; }
+#zaman { flex:1; min-width:120px; accent-color:var(--acc); }
+#kontrol label { color:var(--mut); font-size:12px; white-space:nowrap; } .ipucu { color:var(--mut); font-size:12px; flex:1; }
+#gantt { width:100%; height:34px; display:block; cursor:pointer; }
 .dene { display:none; } body.modDene .dene { display:inline-block; } body.modDene .izle { display:none; }
+@media (max-width:820px) { #uygulama { grid-template-columns:1fr; grid-template-rows:auto 1fr; } aside { max-height:38vh; border-right:0; border-bottom:1px solid var(--line); } }
 </style>
 </head>
 <body>
 <div id="uygulama">
 <aside>
-  <h1>Ağır Silah Söküm / Montaj<small>Genetik algoritma ile en kısa sürede söküm ve montaj sırası</small></h1>
-  <h2>Silah</h2><div id="silahlar"></div><div id="modelDurum" style="color:var(--mut);font-size:12px;margin-top:4px"></div>
-  <div id="krediler" style="color:var(--mut);font-size:11px;margin-top:6px"></div>
+  <h1>Ağır Silah Söküm / Montaj</h1>
+  <h2 style="margin-top:0">Silah</h2><div id="silahlar"></div><div id="modelDurum"></div>
   <h2>Mod</h2>
-  <div class="seg"><button data-mod="izle" class="on">İzle (algoritma)</button><button data-mod="dene">Sen dene</button></div>
-  <h2>Genetik algoritma</h2>
-  <div class="par">
-    <div><label>Popülasyon</label><input id="pPop" type="number" value="16" min="10" max="300"></div>
-    <div><label>Nesil</label><input id="pNesil" type="number" value="60" min="10" max="1000"></div>
-    <div><label>Mutasyon</label><input id="pMut" type="number" value="0.2" min="0" max="1" step="0.05"></div>
-    <div><label>Elit sayısı</label><input id="pElit" type="number" value="2" min="0" max="20"></div>
-    <div><label>Alet değiştirme cezası (sn)</label><input id="pCeza" type="number" value="8" min="0" max="60"></div>
-    <div><label>Tohum</label><input id="pSeed" type="number" value="1" min="1"></div>
-  </div>
-  <div style="margin-top:10px"><button class="btn ana" id="btnGA">Algoritmayı çalıştır</button></div>
-  <canvas id="chart"></canvas>
+  <div class="seg"><button data-mod="izle" class="on">İzle</button><button data-mod="dene">Sen dene</button></div>
   <div id="istat"></div>
   <h2>Söküm sırası</h2><ol id="adimlar"></ol>
+  <details id="gaPanel">
+    <summary>Genetik algoritma ayarları</summary>
+    <div class="par">
+      <div><label>Popülasyon</label><input id="pPop" type="number" value="16" min="10" max="300"></div>
+      <div><label>Nesil</label><input id="pNesil" type="number" value="60" min="10" max="1000"></div>
+      <div><label>Mutasyon</label><input id="pMut" type="number" value="0.2" min="0" max="1" step="0.05"></div>
+      <div><label>Elit sayısı</label><input id="pElit" type="number" value="2" min="0" max="20"></div>
+      <div><label>Alet cezası (sn)</label><input id="pCeza" type="number" value="8" min="0" max="60"></div>
+      <div><label>Tohum</label><input id="pSeed" type="number" value="1" min="1"></div>
+    </div>
+    <div style="margin-top:8px"><button class="btn ana" id="btnGA">Algoritmayı çalıştır</button></div>
+    <canvas id="chart"></canvas>
+  </details>
+  <details><summary>Model atıfları</summary><div id="krediler"></div></details>
 </aside>
 <main>
   <div id="sahne">
     <canvas id="cv"></canvas>
     <div id="hud">
       <div class="kutu"><div id="hudFaz">—</div><div id="hudAlt"></div></div>
-      <div class="kutu" id="alet"><i></i><div><div style="color:var(--mut);font-size:12px">KULLANILAN ALET</div><b id="aletAd">el</b></div></div>
+      <div class="kutu" id="alet"><i></i><div><small>ALET</small><b id="aletAd">el</b></div></div>
     </div>
     <div id="etiketler"></div><div id="tip"></div><div id="toast"></div>
     <div id="sonuc"><div class="kutu"><div style="color:var(--mut)">SKORUN</div><h3 id="skor"></h3><div id="skorMetin"></div><div style="margin-top:14px"><button class="btn ana" id="btnTekrar">Tekrar dene</button></div></div></div>
   </div>
   <div id="alt">
     <div id="kontrol">
-      <button class="btn izle" id="btnOynat">⏸ Duraklat</button>
-      <button class="btn izle" id="btnBasa">⏮ Başa</button>
-      <label class="izle" style="color:var(--mut)">Hız <select id="selHiz"><option>1</option><option>3</option><option selected>6</option><option>12</option><option>25</option></select>×</label>
+      <button class="btn izle" id="btnBasa" title="Başa sar">⏮</button>
+      <button class="btn izle" id="btnOynat" title="Oynat / duraklat (Boşluk)">⏸</button>
+      <select class="izle" id="selHiz" title="Hız"><option value="1">1×</option><option value="3">3×</option><option value="6" selected>6×</option><option value="12">12×</option><option value="25">25×</option></select>
       <input class="izle" id="zaman" type="range" min="0" max="1000" value="0">
       <button class="btn dene" id="btnIpucu">💡 İpucu</button>
       <button class="btn dene" id="btnSifirla">↺ Baştan</button>
-      <span class="dene" style="color:var(--mut)">Parçaya tıkla: sök / tak. Yanlış sıra = +5 sn ceza.</span>
-      <button class="btn" id="btnKamera" style="margin-left:auto">🎥 Kamera</button>
-      <label style="color:var(--mut)"><input type="checkbox" id="chkDon"> Otomatik döndür</label>
+      <span class="dene ipucu">Parçaya tıkla: sök / tak · yanlış sıra +5 sn</span>
+      <button class="btn" id="btnKamera" title="Kamerayı sıfırla">🎥</button>
+      <label><input type="checkbox" id="chkDon"> Döndür</label>
     </div>
     <canvas id="gantt"></canvas>
   </div>

@@ -76,7 +76,7 @@ function kur(i) {
   });
   bagli = W.parcalar.map(() => []); W.parcalar.forEach((P, j) => P.engel.forEach(e => bagli[e].push(j)));
   L = W.parcalar.map(() => 0);
-  $("#etiketler").replaceChildren(...(etiketler = W.parcalar.map(P => Object.assign(document.createElement("div"), { className: "etiket", textContent: P.ad }))));
+  $("#etiketler").replaceChildren(...(etiketler = W.parcalar.map(P => Object.assign(document.createElement("div"), { className: "etiket", innerHTML: `<i></i><span>${P.ad}</span>` }))));
   kok.updateMatrixWorld(true);
   kh = new THREE.Box3().setFromObject(kok); masaY = kh.min.y - 0.06; // silah en alt noktasıyla masaya oturur
   olc = grplar.map(g => { const b = new THREE.Box3().setFromObject(g), c = b.getCenter(new THREE.Vector3()); return { s: b.getSize(new THREE.Vector3()), dx: c.x - g.position.x, dz: c.z - g.position.z, dy: g.position.y - b.min.y }; });
@@ -85,7 +85,7 @@ function kur(i) {
 }
 function kameraSifirla() {
   // masa üstündeki silah + parça tepsisi kadraja sığacak mesafe
-  const zm = (kadraj.zon - 3) / 2, dik = 1.0 * Math.max(kadraj.yarim / (Math.tan(camera.fov * Math.PI / 360) * camera.aspect), (kadraj.zon + 4) / 1.6, 12);
+  const zm = (kadraj.zon - 3) / 2, dik = 1.1 * Math.max(kadraj.yarim / (Math.tan(camera.fov * Math.PI / 360) * camera.aspect), (kadraj.zon + 4) / 1.6, 12);
   controls.target.set(0, masaY + 1.5, zm);
   camera.position.set(dik * 0.28, masaY + 1.5 + dik * 0.55, zm + dik * 0.82); controls.update();
 }
@@ -114,11 +114,14 @@ function gaCalistir() {
   const s = ga(W.parcalar, param());
   sira = s.sira; plan = planla(sira, W.parcalar, ceza()); t = 0;
   const fark = Math.round((1 - plan.TOPLAM / s.rastgele) * 100);
-  $("#istat").innerHTML = `En iyi toplam: <b>${plan.TOPLAM} sn</b> (söküm ${plan.SOKUM} + montaj ${plan.TOPLAM - plan.SOKUM})<br>Rastgele aramanın en iyisi: <b>${s.rastgele} sn</b> · ${fark > 0 ? `<b>%${fark}</b> daha hızlı` : "aynı"}`;
+  $("#istat").innerHTML = `Toplam <b>${plan.TOPLAM} sn</b> · söküm ${plan.SOKUM} + montaj ${plan.TOPLAM - plan.SOKUM}` + (fark > 0 ? ` · rastgele aramadan <b>%${fark}</b> hızlı` : "");
+  etiketler.forEach((el, p) => { el.firstChild.textContent = sira.indexOf(p) + 1; });
   sonuclar[SILAHLAR.indexOf(W)] = plan.TOPLAM;
   yerlestir(); grafikCiz(s.hist); adimListesi(); kartGuncelle();
 }
+let sonHist; $("#gaPanel").addEventListener("toggle", () => sonHist && grafikCiz(sonHist));
 function grafikCiz(h) {
+  sonHist = h; if (!$("#gaPanel").open) return;
   const c = $("#chart"), d = devicePixelRatio; c.width = c.clientWidth * d; c.height = c.clientHeight * d;
   const x = c.getContext("2d"); x.scale(d, d); const w = c.clientWidth, hh = c.clientHeight, mn = Math.min(...h) - 4, mx = Math.max(...h) + 4;
   x.strokeStyle = "#262d3b"; for (let i = 1; i < 4; i++) { x.beginPath(); x.moveTo(0, hh * i / 4); x.lineTo(w, hh * i / 4); x.stroke(); }
@@ -131,7 +134,7 @@ function adimListesi() {
   $("#adimlar").innerHTML = sira.map(p => { const P = W.parcalar[p]; return `<li data-p="${p}"><i style="background:${ALET_RENK[P.alet]}"></i>${P.ad}<em>${P.alet} · ${P.sure} sn</em></li>`; }).join("");
 }
 function kartGuncelle() {
-  $("#silahlar").innerHTML = SILAHLAR.map((s, i) => `<button class="kart ${s === W ? "on" : ""}" data-i="${i}"><b>${s.ad}</b><span>${s.alt} · ${s.parcalar.length} parça${sonuclar[i] ? ` · en iyi ${sonuclar[i]} sn` : ""}</span></button>`).join("");
+  $("#silahlar").innerHTML = SILAHLAR.map((s, i) => `<button class="kart ${s === W ? "on" : ""}" data-i="${i}"><b>${s.ad}</b><span>${s.parcalar.length} parça${sonuclar[i] ? ` · ${sonuclar[i]} sn` : ""}</span></button>`).join("");
 }
 
 // ---------- "sen dene" modu ----------
@@ -186,7 +189,7 @@ document.addEventListener("click", e => {
   const m = e.target.closest("[data-mod]"); if (m) { mod = m.dataset.mod; document.body.classList.toggle("modDene", mod === "dene"); document.querySelectorAll("[data-mod]").forEach(b => b.classList.toggle("on", b === m)); t = 0; denemeSifirla(); }
 });
 $("#btnGA").onclick = () => { gaCalistir(); denemeSifirla(); };
-$("#btnOynat").onclick = () => { oynat = !oynat; $("#btnOynat").textContent = oynat ? "⏸ Duraklat" : "▶ Oynat"; };
+$("#btnOynat").onclick = () => { oynat = !oynat; $("#btnOynat").textContent = oynat ? "⏸" : "▶"; };
 $("#btnBasa").onclick = () => { t = 0; };
 $("#selHiz").onchange = e => { hiz = +e.target.value; };
 $("#zaman").oninput = e => { t = +e.target.value / 1000 * plan.TOPLAM; };
@@ -243,8 +246,8 @@ function dongu() {
   const rc = cv.getBoundingClientRect();
   for (let p = 0; p < N; p++) {
     v3.copy(grplar[p].position).project(camera); const el = etiketler[p];
-    const goster = L[p] > 0.6 && v3.z < 1; el.style.display = goster ? "block" : "none";
-    if (goster) { el.style.transform = `translate(${(v3.x * 0.5 + 0.5) * rc.width}px,${(-v3.y * 0.5 + 0.5) * rc.height}px) translate(-50%,-160%)`; el.classList.toggle("akt", p === ap); }
+    const goster = (L[p] > 0.6 || p === ap || p === hover) && v3.z < 1; el.style.display = goster ? "flex" : "none";
+    if (goster) { el.style.transform = `translate(${(v3.x * 0.5 + 0.5) * rc.width}px,${(-v3.y * 0.5 + 0.5) * rc.height}px) translate(-50%,-160%)`; el.classList.toggle("akt", p === ap); el.classList.toggle("ust", p === hover); }
   }
   // HUD
   let faz, alt, alet = "el";
@@ -277,6 +280,3 @@ const ek = await modelleriYukle("models/", s => {
 $("#modelDurum").textContent = "";
 if (!SILAHLAR.length) { SILAHLAR.push(...ORNEK); kur(0); $("#modelDurum").textContent = "Gerçek model bulunamadı (web/models/). Örnek silahlar gösteriliyor."; }
 if (ek.hatalar.length) toast("Model yüklenemedi → " + ek.hatalar.join("; "));
-
-// test/hata ayıklama için (konsoldan sim.tikla(i))
-window.sim = { tikla, get sira() { return sira; }, get D() { return D; } };
